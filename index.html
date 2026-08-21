@@ -1,189 +1,195 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para ti... ❤️</title>
-    <style>
-        body {
-            background-color: #ffe6e6;
-            font-family: 'Arial', sans-serif;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
-            position: relative;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Skarleth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep: #201a2e;
+    --bg-deep-2: #171225;
+    --paper: #f3ead9;
+    --paper-dim: #d8cdb8;
+    --rose: #c98f86;
+    --gold: #c9a26d;
+    --line: rgba(243,234,217,0.12);
+  }
 
-        .texto-superior {
-            color: #d63031;
-            font-size: 1.2em;
-            font-weight: bold;
-            margin-bottom: 15px;
-            text-align: center;
-            animation: latido 1.5s infinite;
-            z-index: 1;
-        }
+  *{box-sizing:border-box;}
 
-        .contenedor {
-            text-align: center;
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
-            max-width: 85%;
-            z-index: 1;
-            transition: all 0.5s ease;
-        }
-        h1 { color: #d63031; font-size: 1.8em; margin-top: 0; }
-        p { color: #2d3436; font-size: 1.1em; line-height: 1.5; }
-        
-        .botones { 
-            margin-top: 30px; 
-            height: 60px; 
-            position: relative;
-        }
-        
-        button {
-            padding: 12px 25px;
-            font-size: 1em;
-            font-weight: bold;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        
-        #btn-si { 
-            background-color: #55efc4; 
-            color: black; 
-        }
-        
-        #btn-no { 
-            background-color: #ff7675; 
-            color: white; 
-            position: absolute; 
-            top: 65%; 
-            left: 55%;
-            z-index: 10; 
-            touch-action: none; 
-        }
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 900px 600px at 50% -10%, rgba(201,143,134,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 100%, rgba(201,162,109,0.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-deep), var(--bg-deep-2));
+    font-family:'Inter', sans-serif;
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 18px;
+  }
 
-        /* Pantalla final oculta que aparecerá al dar SÍ */
-        #pantalla-final {
-            display: none; /* Inicia escondida */
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #ffe6e6;
-            z-index: 100;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            text-align: center;
-        }
+  .card{
+    max-width:620px;
+    width:100%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:52px 44px 40px;
+    position:relative;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.6);
+    opacity:0;
+    transform:translateY(14px);
+    animation:rise 0.9s cubic-bezier(.22,.9,.35,1) forwards;
+  }
 
-        .carta-final {
-            background: white;
-            padding: 35px;
-            border-radius: 25px;
-            box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
-            max-width: 80%;
-            animation: aparecer 0.8s ease forwards;
-        }
+  @keyframes rise{
+    to{opacity:1; transform:translateY(0);}
+  }
 
-        .carta-final h2 {
-            color: #2ecc71;
-            font-size: 2em;
-            margin-top: 0;
-        }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 18px;
+    font-weight:600;
+  }
 
-        .carta-final p {
-            color: #2d3436;
-            font-size: 1.2em;
-            line-height: 1.6;
-        }
+  h1{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:clamp(28px, 4vw, 36px);
+    line-height:1.25;
+    margin:0 0 28px;
+    color:var(--paper);
+  }
 
-        @keyframes latido {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
+  p{
+    font-size:16.5px;
+    line-height:1.75;
+    color:var(--paper-dim);
+    margin:0 0 20px;
+  }
 
-        @keyframes aparecer {
-            from { transform: scale(0.7); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-    </style>
+  .signature{
+    font-family:'Caveat', cursive;
+    font-size:34px;
+    color:var(--rose);
+    margin-top:8px;
+  }
+
+  .divider{
+    height:1px;
+    background:var(--line);
+    margin:34px 0 30px;
+    border:none;
+  }
+
+  .prompt{
+    font-size:14.5px;
+    color:var(--paper-dim);
+    margin-bottom:18px;
+  }
+
+  .actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  button{
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    font-weight:600;
+    padding:14px 22px;
+    border-radius:999px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  .btn-primary{
+    background:var(--rose);
+    color:#241a1a;
+  }
+  .btn-primary:hover{ transform:translateY(-1px); background:#d69d94; }
+
+  .btn-secondary{
+    background:transparent;
+    color:var(--paper-dim);
+    border-color:var(--line);
+  }
+  .btn-secondary:hover{ border-color:var(--paper-dim); color:var(--paper); }
+
+  .response{
+    margin-top:26px;
+    padding:20px 22px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--line);
+    font-size:15px;
+    line-height:1.7;
+    color:var(--paper-dim);
+    display:none;
+  }
+  .response.show{ display:block; animation:rise 0.5s ease forwards; }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{animation:none; opacity:1; transform:none;}
+    .response.show{animation:none;}
+  }
+</style>
 </head>
 <body>
 
-    <div class="texto-superior">💝 Un mensaje muy especial para ti 💝</div>
+  <div class="card">
+    <p class="eyebrow">Para Skarleth</p>
+    <h1>Perdón por cómo te lo dije, no por lo que soy.</h1>
 
-    <!-- CARTA PRINCIPAL -->
-    <div class="contenedor" id="carta-principal">
-        <h1>Lo siento mucho... 🥺</h1>
-        <p>Quiero pedirte disculpas por bajonearme, estar triste y reaccionar tan whatafok. 
-        <br><br>
-        No fue mi intención ponerme así. ¿Me perdonas?</p>
-        
-        <div class="botones">
-            <button id="btn-si" onclick="aceptar()">Sí, te perdono ❤️</button>
-        </div>
+    <p>No estaba bien. En una llamada me expresé muy mal — di a entender algo que te asustó, y eso no se lo merecía nadie, mucho menos tú. Esa misma noche tuve un ataque de ansiedad que se sintió horrible.</p>
+
+    <p>Quiero que sepas que lo que dije no reflejaba lo que de verdad siento por seguir aquí. Comprendí, justo en ese momento tan feo, que mi ser no quiere estar así. Y hay muchas personas y cosas que me atan a este plano — tú eres una de las más importantes.</p>
+
+    <p>Me prometí cambiar. No como algo que digo para quedar bien, sino porque de verdad lo necesito. Y sé que también te lo debo a ti: ser más claro, cuidar mejor cómo me expreso cuando estoy mal, y no dejar que te quedes con una idea que no era real.</p>
+
+    <p>Lamento mucho haberte preocupado.</p>
+
+    <p class="signature">— con todo mi cariño</p>
+
+    <hr class="divider">
+
+    <p class="prompt">Si quieres, aquí abajo puedes responder como sientas:</p>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="showResponse('yes')">Me gustaría hablar</button>
+      <button class="btn-secondary" onclick="showResponse('no')">Necesito un poco más de tiempo</button>
     </div>
 
-    <button id="btn-no">No 💔</button>
-
-    <!-- NUEVA PANTALLA DE AGRADECIMIENTO PARA EL CELULAR -->
-    <div id="pantalla-final">
-        <div class="carta-final">
-            <h2>¡Gracias! u.u ✨</h2>
-            <p>De verdad muchas gracias por entender, te prometo que intentaré mejorar y no ponerme tan whatafok.</p>
-            <p style="font-size: 1.5em; margin-bottom: 0;">¡Te quiero mucho! ❤️💝</p>
-        </div>
+    <div id="response-yes" class="response">
+      Gracias. Cuando quieras, aquí estoy — sin prisa, a tu ritmo.
     </div>
+    <div id="response-no" class="response">
+      Está bien. Tómate el tiempo que necesites, yo espero. Lo importante es que sepas lo que sentía.
+    </div>
+  </div>
 
-    <script>
-        const btnNo = document.getElementById('btn-no');
-        const cartaPrincipal = document.getElementById('carta-principal');
-        const pantallaFinal = document.getElementById('pantalla-final');
+<script>
+function showResponse(kind){
+  document.getElementById('response-yes').classList.remove('show');
+  document.getElementById('response-no').classList.remove('show');
+  document.getElementById('response-' + kind).classList.add('show');
+}
+</script>
 
-        function moverBoton(e) {
-            if (e) {
-                e.preventDefault(); 
-                e.stopPropagation();
-            }
-            
-            const anchoPantalla = window.innerWidth - btnNo.offsetWidth - 20;
-            const altoPantalla = window.innerHeight - btnNo.offsetHeight - 20;
-            
-            const x = Math.max(10, Math.random() * anchoPantalla);
-            const y = Math.max(10, Math.random() * altoPantalla);
-            
-            btnNo.style.left = `${x}px`;
-            btnNo.style.top = `${y}px`;
-        }
-
-        btnNo.addEventListener('mouseover', moverBoton);
-        btnNo.addEventListener('click', function(e) {
-            e.preventDefault();
-            moverBoton();
-        });
-
-        btnNo.addEventListener('touchstart', moverBoton, { passive: false });
-        btnNo.addEventListener('touchend', function(e) {
-            e.preventDefault();
-        }, { passive: false });
-
-        // Esta es la magia cuando da clic en SÍ
-        function aceptar() {
-            btnNo.style.display = 'none'; // Desaparece el botón No
-            pantallaFinal.style.display = 'flex'; // Muestra la pantalla linda de agradecimiento
-        }
-    </script>
 </body>
 </html>

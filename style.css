@@ -1,0 +1,49 @@
+body {
+    background-color: #ffe6e6; /* Fondo rosa pastel */
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Evita que la pantalla se mueva de más */
+}
+.contenedor {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 85%;
+}
+h1 { 
+    color: #d63031; /* Color rojo/fresa para el título */
+}
+p { 
+    color: #2d3436; 
+    font-size: 1.1em; 
+    line-height: 1.5; 
+}
+.botones { 
+    margin-top: 30px; 
+    position: relative; 
+    height: 100px; 
+}
+button {
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#btn-si { 
+    background-color: #55efc4; /* Botón verde tierno */
+    color: black; 
+    margin-right: 10px; 
+}
+#btn-no { 
+    background-color: #ff7675; /* Botón rojo/rosa para el No */
+    color: white; 
+    position: absolute; /* Esto permite que flote y se mueva solo */
+}

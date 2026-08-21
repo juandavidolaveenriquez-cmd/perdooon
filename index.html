@@ -4,10 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para ti... ❤️</title>
-    <!-- Aquí conectamos el diseño rosa -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+        /* === AQUÍ ESTÁ EL DISEÑO ROSA === */
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .contenedor {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 85%;
+        }
+        h1 { color: #d63031; }
+        p { color: #2d3436; font-size: 1.1em; line-height: 1.5; }
+        .botones { margin-top: 30px; position: relative; height: 100px; }
+        button {
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #btn-si { background-color: #55efc4; color: black; margin-right: 10px; }
+        #btn-no { background-color: #ff7675; color: white; position: absolute; }
+    </style>
 </head>
 <body>
+
     <div class="contenedor">
         <h1>Lo siento mucho... 🥺</h1>
         <p>Quiero pedirte disculpas por bajonearme, estar triste y reaccionar tan whatafok. 
@@ -19,8 +52,32 @@
             <button id="btn-no">No 💔</button>
         </div>
     </div>
-    
-    <!-- Aquí conectamos tu archivo de JavaScript -->
-    <script src="script.js"></script>
+
+    <script>
+        /* === AQUÍ ESTÁ EL TRUCO DE LOS BOTONES === */
+        const btnNo = document.getElementById('btn-no');
+
+        function moverBoton() {
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        }
+
+        // Se mueve al pasar el mouse (Computadora)
+        btnNo.addEventListener('mouseover', moverBoton);
+
+        // Se mueve al tocarlo (Celular)
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault(); 
+            moverBoton();
+        });
+
+        // Lo que pasa cuando da clic en SÍ
+        function aceptar() {
+            alert("¡Gracias! u.u\n\nDe verdad muchas gracias por entender, te prometo que intentaré mejorar y no ponerme tan whatafok. ¡Te quiero mucho! ✨");
+        }
+    </script>
 </body>
 </html>
+
